@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Новый заказ — CleanStyle</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<header class="bg-white shadow-sm py-3 mb-4">
+  <div class="container d-flex justify-content-between align-items-center">
+    <h3>CleanStyle</h3>
+
+    <a th:href="@{/profile}" class="btn btn-outline-primary">
+      Личный кабинет
+    </a>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+
+          <h2 class="mb-4">Оформление заказа</h2>
+
+          <div th:if="${error}"
+               class="alert alert-danger"
+               th:text="${error}">
+          </div>
+
+          <form th:action="@{/orders/create}"
+                method="post"
+                enctype="multipart/form-data">
+
+            <h5 class="mb-3">Выберите услуги</h5>
+
+            <div th:each="service : ${services}"
+                 class="form-check border rounded p-3 mb-2">
+
+              <input class="form-check-input ms-0 me-2"
+                     type="checkbox"
+                     name="serviceIds"
+                     th:value="${service.id}"
+                     th:id="${'service-' + service.id}">
+
+              <label class="form-check-label"
+                     th:for="${'service-' + service.id}">
+
+                <strong th:text="${service.name}"></strong>
+
+                <span class="text-muted"
+                      th:text="${service.description}">
+                                </span>
+
+                <div class="mt-1">
+                  <span th:text="${service.price}"></span> ₽
+                </div>
+
+              </label>
+
+            </div>
+
+            <div class="mt-4">
+
+              <label for="photo" class="form-label">
+                Фотография вещи
+              </label>
+
+              <input type="file"
+                     class="form-control"
+                     id="photo"
+                     name="photo"
+                     accept="image/*">
+
+              <div class="form-text">
+                Можно прикрепить изображение размером до 10 МБ.
+              </div>
+
+            </div>
+
+            <div class="mt-4">
+
+              <label for="comment" class="form-label">
+                Комментарий к заказу
+              </label>
+
+              <textarea class="form-control"
+                        id="comment"
+                        name="comment"
+                        rows="4"
+                        maxlength="1000"
+                        placeholder="Опишите особенности вещи или пожелания">
+                            </textarea>
+
+            </div>
+
+            <div class="d-flex gap-2 mt-4">
+
+              <button type="submit"
+                      class="btn btn-primary">
+                Оформить заказ
+              </button>
+
+              <a th:href="@{/profile}"
+                 class="btn btn-outline-secondary">
+                Отмена
+              </a>
+
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+</body>
+</html>

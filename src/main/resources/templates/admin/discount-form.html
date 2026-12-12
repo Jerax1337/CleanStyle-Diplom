@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добавление скидки — CleanStyle</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<main class="container py-5">
+
+    <div class="card shadow-sm mx-auto" style="max-width: 650px">
+
+        <div class="card-body p-4">
+
+            <h2 class="mb-4">Добавление скидки</h2>
+
+            <form th:action="@{/admin/discounts/save}"
+                  th:object="${discount}"
+                  method="post">
+
+                <div class="mb-3">
+                    <label class="form-label">Название скидки</label>
+                    <input type="text"
+                           th:field="*{name}"
+                           class="form-control"
+                           required>
+                    <div class="text-danger" th:errors="*{name}"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Описание</label>
+                    <textarea th:field="*{description}"
+                              class="form-control"
+                              rows="3"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Размер скидки (%)</label>
+                    <input type="number"
+                           th:field="*{percentage}"
+                           class="form-control"
+                           min="0.01"
+                           max="100"
+                           step="0.01"
+                           required>
+                    <div class="text-danger" th:errors="*{percentage}"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Дата начала</label>
+                    <input type="date"
+                           th:field="*{startDate}"
+                           class="form-control"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Дата окончания</label>
+                    <input type="date"
+                           th:field="*{endDate}"
+                           class="form-control"
+                           required>
+                    <div class="text-danger" th:errors="*{endDate}"></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Создать скидку
+                </button>
+
+                <a th:href="@{/admin/discounts}"
+                   class="btn btn-outline-secondary">
+                    Назад
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>

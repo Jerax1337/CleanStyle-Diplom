@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Личный кабинет — CleanStyle</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<header class="bg-white shadow-sm py-3 mb-4">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+        <h3 class="mb-0">CleanStyle</h3>
+
+        <div class="d-flex gap-2">
+
+            <a th:href="@{/}" class="btn btn-outline-primary">
+                Главная
+            </a>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="btn btn-outline-danger">
+                    Выйти
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+</header>
+
+<main class="container">
+
+    <div th:if="${success}"
+         class="alert alert-success"
+         th:text="${success}">
+    </div>
+
+    <div th:if="${error}"
+         class="alert alert-danger"
+         th:text="${error}">
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <h2 class="mb-3">Личный кабинет</h2>
+
+            <p class="mb-1">
+                <strong>Имя:</strong>
+                <span th:text="${user.name}"></span>
+            </p>
+
+            <p class="mb-0">
+                <strong>Email:</strong>
+                <span th:text="${user.email}"></span>
+            </p>
+
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+
+        <h3 class="mb-0">Мои заказы</h3>
+
+        <a th:href="@{/orders/new}" class="btn btn-primary">
+            Оформить новый заказ
+        </a>
+
+    </div>
+
+    <div th:if="${#lists.isEmpty(orders)}"
+         class="alert alert-info">
+        У вас пока нет заказов.
+    </div>
+
+    <div th:each="order : ${orders}"
+         class="card shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+
+                <h5 class="mb-0">
+                    Заказ №<span th:text="${order.id}"></span>
+                </h5>
+
+                <span class="badge bg-primary"
+                      th:switch="${order.status}">
+
+                    <span th:case="'NEW'">Новый</span>
+                    <span th:case="'ACCEPTED'">Принят</span>
+                    <span th:case="'PROCESSING'">В обработке</span>
+                    <span th:case="'READY'">Готов</span>
+                    <span th:case="'COMPLETED'">Завершён</span>
+                    <span th:case="'CANCELLED'">Отменён</span>
+                    <span th:case="*" th:text="${order.status}"></span>
+
+                </span>
+
+            </div>
+
+            <p class="text-muted mb-2">
+                Дата оформления:
+                <span th:text="${#temporals.format(order.createdAt, 'dd.MM.yyyy HH:mm')}"></span>
+            </p>
+
+            <h6>Услуги:</h6>
+
+            <ul>
+                <li th:each="item : ${order.items}">
+                    <span th:text="${item.service.name}"></span>
+                    —
+                    <span th:text="${item.price}"></span> ₽
+                    ×
+                    <span th:text="${item.quantity}"></span>
+                </li>
+            </ul>
+
+            <p class="mb-2">
+                <strong>Итого:</strong>
+                <span th:text="${order.totalPrice}"></span> ₽
+            </p>
+
+            <div th:if="${order.priceChangeReason != null}"
+                 class="alert alert-info mt-2">
+
+                <strong>Причина изменения стоимости:</strong>
+
+                <span th:text="${order.priceChangeReason}"></span>
+
+            </div>
+
+            <div th:if="${order.comment != null and !#strings.isEmpty(order.comment)}"
+                 class="mb-3">
+
+                <strong>Комментарий:</strong>
+                <p class="mb-0" th:text="${order.comment}"></p>
+
+            </div>
+
+            <div th:if="${order.photoPath != null}"
+                 class="mt-3 mb-3">
+
+                <p class="fw-bold mb-2">Фотография вещи:</p>
+
+                <a th:href="@{${order.photoPath}}" target="_blank">
+
+                    <img th:src="@{${order.photoPath}}"
+                         alt="Фотография вещи"
+                         class="img-thumbnail"
+                         style="max-width: 220px; max-height: 180px; object-fit: cover;">
+
+                </a>
+
+            </div>
+
+            <div class="d-flex gap-2 flex-wrap mt-3">
+
+                <form th:if="${order.status == 'NEW' or order.status == 'ACCEPTED'}"
+                      th:action="@{/orders/cancel/{id}(id=${order.id})}"
+                      method="post">
+
+                    <button type="submit"
+                            class="btn btn-outline-danger btn-sm">
+                        Отменить заказ
+                    </button>
+
+                </form>
+
+                <a th:if="${order.status == 'READY'}"
+                   th:href="@{/delivery/new}"
+                   class="btn btn-success btn-sm">
+                    Оформить доставку
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>

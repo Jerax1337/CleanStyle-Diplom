@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CleanStyle — Независимая химчистка</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            color: #333;
+        }
+
+        .navbar-brand {
+            font-size: 25px;
+            font-weight: bold;
+            color: #0d6efd !important;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #eaf3ff, #f5f9ff);
+            padding: 100px 0;
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 19px;
+            color: #666;
+        }
+
+        .section {
+            padding: 70px 0;
+        }
+
+        .service-card {
+            border: none;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(0,0,0,.07);
+            transition: .2s;
+            height: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-price {
+            color: #0d6efd;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .about-section {
+            background-color: #f5f7fa;
+        }
+
+        footer {
+            background-color: #212529;
+            color: white;
+            padding: 30px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Навигация -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand" th:href="@{/}">
+            CleanStyle
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#services">
+                        Услуги
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#about">
+                        О нас
+                    </a>
+                </li>
+
+                <li class="nav-item ms-lg-3">
+                    <a th:href="@{/profile}"
+                       class="btn btn-outline-primary">
+                        Личный кабинет
+                    </a>
+                </li>
+
+                <li class="nav-item ms-lg-2">
+                    <a th:href="@{/login}"
+                       class="btn btn-primary">
+                        Войти
+                    </a>
+                </li>
+
+                <li class="nav-item ms-lg-2">
+                    <a th:href="@{/register}"
+                       class="btn btn-outline-secondary">
+                        Регистрация
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+</nav>
+
+
+<!-- Главный экран -->
+<section class="hero">
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-7">
+
+                <h1>
+                    Профессиональная химчистка ваших вещей
+                </h1>
+
+                <p class="mt-4">
+                    CleanStyle — бережный уход за одеждой,
+                    обувью и другими изделиями.
+                </p>
+
+                <a href="#services"
+                   class="btn btn-primary btn-lg mt-3">
+                    Посмотреть услуги
+                </a>
+
+            </div>
+
+            <div class="col-lg-5 text-center mt-4 mt-lg-0">
+
+                <div class="display-1 text-primary">
+                    ✨
+                </div>
+
+                <h3>Чистота и качество</h3>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Услуги -->
+<section class="section" id="services">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 class="fw-bold">
+                Наши услуги
+            </h2>
+
+            <p class="text-muted">
+                Выберите подходящий вид обработки
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-4"
+                 th:each="service : ${services}">
+
+                <div class="card service-card p-4">
+
+                    <div class="card-body">
+
+                        <h4 class="card-title"
+                            th:text="${service.name}">
+                            Название услуги
+                        </h4>
+
+                        <p class="text-muted mt-3"
+                           th:text="${service.description}">
+                            Описание услуги
+                        </p>
+
+                        <p class="text-secondary">
+                            Категория:
+                            <span th:text="${service.category}"></span>
+                        </p>
+
+                        <div class="service-price mt-3">
+
+                            <span th:text="${#numbers.formatDecimal(service.price, 1, 2)}">
+                                500.00
+                            </span>
+                            ₽
+
+                        </div>
+
+                        <a th:href="@{/profile}"
+                           class="btn btn-outline-primary mt-3 w-100">
+                            Перейти в личный кабинет
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-12"
+                 th:if="${#lists.isEmpty(services)}">
+
+                <div class="alert alert-info text-center">
+                    На данный момент услуги отсутствуют.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- О компании -->
+<section class="section about-section" id="about">
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-9 text-center">
+
+                <h2 class="fw-bold mb-4">
+                    О CleanStyle
+                </h2>
+
+                <p class="text-muted fs-5">
+                    CleanStyle — независимая химчистка,
+                    предоставляющая услуги по профессиональной
+                    обработке одежды, обуви и других изделий.
+                    Наша цель — обеспечить удобное взаимодействие
+                    клиентов с химчисткой через веб-приложение.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Преимущества -->
+<section class="section">
+
+    <div class="container">
+
+        <h2 class="text-center fw-bold mb-5">
+            Почему выбирают нас
+        </h2>
+
+        <div class="row g-4 text-center">
+
+            <div class="col-md-4">
+
+                <div class="p-3">
+
+                    <div class="display-5 text-primary mb-3">
+                        ✓
+                    </div>
+
+                    <h5>Качество обработки</h5>
+
+                    <p class="text-muted">
+                        Бережный уход за вашими вещами.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="p-3">
+
+                    <div class="display-5 text-primary mb-3">
+                        ✓
+                    </div>
+
+                    <h5>Удобное оформление</h5>
+
+                    <p class="text-muted">
+                        Возможность взаимодействовать с химчисткой онлайн.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="p-3">
+
+                    <div class="display-5 text-primary mb-3">
+                        ✓
+                    </div>
+
+                    <h5>Контроль заказов</h5>
+
+                    <p class="text-muted">
+                        Просмотр информации о состоянии заказов.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Подвал -->
+<footer>
+
+    <div class="container text-center">
+
+        <h4 class="fw-bold">
+            CleanStyle
+        </h4>
+
+        <p class="mb-1">
+            Независимая химчистка
+        </p>
+
+        <p class="text-secondary mb-0">
+            © 2026 CleanStyle. Все права защищены.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приём вещей — CleanStyle</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<header class="bg-white shadow-sm py-3 mb-4">
+    <div class="container d-flex justify-content-between align-items-center">
+        <h3>CleanStyle — Приём вещей</h3>
+        <a th:href="@{/employee/orders}" class="btn btn-outline-primary">
+            К заказам
+        </a>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+
+            <h2>Приём заказа №<span th:text="${order.id}"></span></h2>
+
+            <p>
+                Клиент:
+                <strong th:text="${order.user.name}"></strong>
+            </p>
+
+            <div th:if="${alreadyReceived}" class="alert alert-info">
+                Приёмка этого заказа уже оформлена.
+
+                <p class="mt-2 mb-1">
+                    <strong>Состояние:</strong>
+                    <span th:text="${record.conditionDescription}"></span>
+                </p>
+
+                <p class="mb-1">
+                    <strong>Дефекты:</strong>
+                    <span th:text="${record.defects}"></span>
+                </p>
+
+                <img th:if="${record.photoPath != null}"
+                     th:src="@{${record.photoPath}}"
+                     alt="Фото приёмки"
+                     class="img-thumbnail mt-2"
+                     style="max-width: 250px;">
+
+            </div>
+
+            <form th:unless="${alreadyReceived}"
+                  th:action="@{/employee/reception/{id}(id=${order.id})}"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Общее состояние вещи
+                    </label>
+
+                    <textarea name="conditionDescription"
+                              class="form-control"
+                              rows="3"
+                              maxlength="2000"
+                              placeholder="Опишите состояние одежды"
+                              required></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Обнаруженные дефекты и повреждения
+                    </label>
+
+                    <textarea name="defects"
+                              class="form-control"
+                              rows="3"
+                              maxlength="2000"
+                              placeholder="Укажите пятна, порезы, повреждения или напишите «Не обнаружены»"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Фотография при приёме
+                    </label>
+
+                    <input type="file"
+                           name="photo"
+                           class="form-control"
+                           accept="image/*">
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Зафиксировать приём
+                </button>
+
+                <a th:href="@{/employee/orders}"
+                   class="btn btn-outline-secondary">
+                    Отмена
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</main>
+
+</body>
+</html>
